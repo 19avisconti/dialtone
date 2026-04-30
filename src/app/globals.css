@@ -1,19 +1,107 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: 'Secular One';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/SecularOne-Regular.ttf') format('truetype');
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  /* Font families */
+  --font-display: 'Secular One', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Color: Primary brand */
+  --color-purple: #533afd;
+  --color-purple-hover: #4434d4;
+  --color-purple-deep: #2e2b8c;
+  --color-purple-mid: #665efd;
+  --color-purple-light: #b9b9f9;
+  --color-purple-soft: #d6d9fc;
+  --color-periwinkle: #7F7DFF;
+  --color-sky: #7DACFF;
+  --color-ink: #0a0a1a;
+
+  /* Color: Dark / Navy */
+  --color-heading: #061b31;
+  --color-label: #273951;
+  --color-brand-dark: #1c1e54;
+  --color-dark-navy: #0d253d;
+
+  /* Color: Body / Neutral */
+  --color-body: #64748d;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f6f9fc;
+  --color-border: #e5edf5;
+
+  /* Color: Accent */
+  --color-ruby: #ea2261;
+  --color-magenta: #f96bee;
+  --color-magenta-light: #ffd7ef;
+
+  /* Color: Semantic */
+  --color-success: #15be53;
+  --color-success-text: #108c3d;
+  --color-success-bg: rgba(21, 190, 83, 0.2);
+  --color-success-border: rgba(21, 190, 83, 0.4);
+  --color-danger: #dc2626;
+  --color-warning: #f59e0b;
+
+  /* Shadows */
+  --shadow-ambient-1: rgba(23, 23, 23, 0.06) 0px 3px 6px;
+  --shadow-ambient-2: rgba(23, 23, 23, 0.08) 0px 15px 35px;
+  --shadow-card:
+    rgba(50, 50, 93, 0.25) 0px 30px 45px -30px,
+    rgba(0, 0, 0, 0.1) 0px 18px 36px -18px;
+  --shadow-modal:
+    rgba(3, 3, 39, 0.25) 0px 14px 21px -14px,
+    rgba(0, 0, 0, 0.1) 0px 8px 17px -8px;
+  --shadow-focus-ring: 0 0 0 2px rgba(83, 58, 253, 0.4);
+
+  /* Radii */
+  --radius-xs: 1px;
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-feature-settings: "ss01", "cv11";
+  background: var(--color-surface);
+  color: var(--color-label);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+::selection {
+  background: rgba(83, 58, 253, 0.2);
+}
+
+a {
+  color: var(--color-purple);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-purple-hover);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dt-fade-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }

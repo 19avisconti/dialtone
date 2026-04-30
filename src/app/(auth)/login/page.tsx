@@ -35,12 +35,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <Card className="w-full max-w-md">
-        <CardContent className="pt-8 pb-8">
-          <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold text-gray-900">Welcome back</h1>
-            <p className="text-gray-500 mt-1">Sign in to your Dialtone account</p>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f6f9fc', padding: '0 16px' }}>
+      <Card style={{ width: '100%', maxWidth: 440 }}>
+        <CardContent>
+          <div style={{ textAlign: 'center', marginBottom: 28 }}>
+            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 400, letterSpacing: '-0.26px', color: '#061b31', margin: '0 0 8px' }}>Welcome back</h1>
+            <p style={{ color: '#64748d', fontSize: 15, fontWeight: 300, margin: 0 }}>Sign in to your Dialtone account</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
@@ -63,16 +63,16 @@ export default function LoginPage() {
               required
             />
 
-            {error && <p className="text-sm text-red-600">{error}</p>}
+            {error && <p style={{ fontSize: 14, color: '#dc2626' }}>{error}</p>}
 
-            <Button type="submit" loading={loading} className="w-full" size="lg">
-              Sign In
+            <Button type="submit" loading={loading} full size="lg">
+              Sign in
             </Button>
           </form>
 
-          <p className="text-center text-sm text-gray-500 mt-6">
+          <p style={{ textAlign: 'center', fontSize: 14, color: '#64748d', fontWeight: 300, marginTop: 24 }}>
             Don&apos;t have an account?{' '}
-            <a href="/onboarding/account" className="text-blue-600 hover:underline">
+            <a href="/onboarding/account" style={{ color: '#533afd', fontWeight: 400 }}>
               Start free trial
             </a>
           </p>

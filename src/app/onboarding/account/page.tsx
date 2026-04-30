@@ -114,10 +114,10 @@ export default function AccountPage() {
 
   return (
     <Card>
-      <CardContent className="pt-6 pb-8">
+      <CardContent>
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">Create your account</h1>
-          <p className="text-gray-500 mt-1">Start your 7-day free trial</p>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 400, letterSpacing: '-0.26px', color: '#061b31', margin: '0 0 8px' }}>Create your account</h1>
+          <p style={{ color: '#64748d', fontSize: 15, fontWeight: 300, margin: 0 }}>Start your 7-day free trial</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -159,14 +159,16 @@ export default function AccountPage() {
             required
           />
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-sm text-[#dc2626]">{error}</p>}
 
-          <Button type="submit" loading={loading} className="w-full" size="lg">
-            Create Account
+          <Button type="submit" loading={loading} full size="lg">
+            Create account
           </Button>
 
-          <p className="text-center text-xs text-gray-400 mt-4">
-            By creating an account, you agree to our Terms of Service and Privacy Policy.
+          <p style={{ textAlign: 'center', fontSize: 12, color: '#64748d', fontWeight: 300, marginTop: 14 }}>
+            By creating an account, you agree to our{' '}
+            <a href="#" style={{ color: '#533afd' }}>Terms</a> and{' '}
+            <a href="#" style={{ color: '#533afd' }}>Privacy Policy</a>.
           </p>
         </form>
       </CardContent>

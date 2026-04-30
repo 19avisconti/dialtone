@@ -116,10 +116,10 @@ export default function BusinessPage() {
 
   return (
     <Card>
-      <CardContent className="pt-6 pb-8">
+      <CardContent>
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">Business details</h1>
-          <p className="text-gray-500 mt-1">This info shapes how your AI receptionist handles calls</p>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 400, letterSpacing: '-0.26px', color: '#061b31', margin: '0 0 8px' }}>Business details</h1>
+          <p style={{ color: '#64748d', fontSize: 15, fontWeight: 300, margin: 0 }}>This info shapes how your agent handles calls</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -164,16 +164,17 @@ export default function BusinessPage() {
               id="free_estimates"
               checked={form.free_estimates}
               onChange={(e) => handleChange('free_estimates', e.target.checked)}
-              className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              className="h-4 w-4 rounded border-[#e5edf5]"
+              style={{ accentColor: '#533afd' }}
             />
-            <label htmlFor="free_estimates" className="text-sm text-gray-700">
+            <label htmlFor="free_estimates" className="text-sm" style={{ color: '#273951', fontWeight: 400 }}>
               We offer free estimates
             </label>
           </div>
 
           {/* Business hours */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm mb-2" style={{ fontWeight: 500, color: '#273951' }}>
               Business hours
             </label>
             <div className="space-y-2">
@@ -183,36 +184,37 @@ export default function BusinessPage() {
                     type="checkbox"
                     checked={hours[day] !== null}
                     onChange={() => toggleDay(day)}
-                    className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="h-4 w-4 rounded"
+                    style={{ accentColor: '#533afd', borderColor: '#e5edf5' }}
                   />
-                  <span className="w-24 text-sm text-gray-700 capitalize">{day}</span>
+                  <span className="w-24 text-sm capitalize" style={{ color: '#273951', fontWeight: 400 }}>{day}</span>
                   {hours[day] ? (
                     <div className="flex items-center gap-2">
                       <input
                         type="time"
                         value={hours[day]!.open}
                         onChange={(e) => updateHour(day, 'open', e.target.value)}
-                        className="rounded border border-gray-300 px-2 py-1 text-sm"
+                        className="rounded-[4px] border border-[#e5edf5] px-2 py-1 text-sm text-[#061b31]"
                       />
-                      <span className="text-gray-400">to</span>
+                      <span className="text-sm" style={{ color: '#64748d' }}>to</span>
                       <input
                         type="time"
                         value={hours[day]!.close}
                         onChange={(e) => updateHour(day, 'close', e.target.value)}
-                        className="rounded border border-gray-300 px-2 py-1 text-sm"
+                        className="rounded-[4px] border border-[#e5edf5] px-2 py-1 text-sm text-[#061b31]"
                       />
                     </div>
                   ) : (
-                    <span className="text-sm text-gray-400">Closed</span>
+                    <span className="text-sm" style={{ color: '#64748d' }}>Closed</span>
                   )}
                 </div>
               ))}
             </div>
           </div>
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-sm text-[#dc2626]">{error}</p>}
 
-          <Button type="submit" loading={loading} className="w-full" size="lg">
+          <Button type="submit" loading={loading} full size="lg">
             Continue
           </Button>
         </form>

@@ -46,17 +46,13 @@ function PaymentForm({ clientSecret }: { clientSecret: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <PaymentElement
-        options={{
-          layout: 'tabs',
-        }}
-      />
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <Button type="submit" loading={loading} disabled={!stripe} className="w-full" size="lg">
-        Start Free Trial
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <PaymentElement options={{ layout: 'tabs' }} />
+      {error && <p className="text-sm text-[#dc2626]">{error}</p>}
+      <Button type="submit" loading={loading} disabled={!stripe} full size="lg">
+        Start free trial
       </Button>
-      <p className="text-center text-xs text-gray-400">
+      <p style={{ textAlign: 'center', fontSize: 12, color: '#64748d', fontWeight: 300 }}>
         Your card won&apos;t be charged until your 7-day trial ends. Cancel anytime.
       </p>
     </form>
@@ -90,29 +86,27 @@ export default function PaymentPage() {
 
   return (
     <Card>
-      <CardContent className="pt-6 pb-8">
+      <CardContent>
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">Start your free trial</h1>
-          <p className="text-gray-500 mt-1">
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 400, letterSpacing: '-0.26px', color: '#061b31', margin: '0 0 8px' }}>Start your free trial</h1>
+          <p style={{ color: '#64748d', fontSize: 15, fontWeight: 300, margin: 0 }}>
             7 days free, then $29/mo. Cancel anytime.
           </p>
         </div>
 
-        <div className="mb-6 rounded-lg bg-blue-50 p-4">
-          <div className="flex justify-between items-center">
-            <div>
-              <p className="font-medium text-gray-900">Dialtone AI Receptionist</p>
-              <p className="text-sm text-gray-500">Monthly plan</p>
-            </div>
-            <div className="text-right">
-              <p className="text-2xl font-bold text-gray-900">$29</p>
-              <p className="text-sm text-gray-500">/month</p>
-            </div>
+        <div style={{ marginBottom: 24, borderRadius: 6, background: '#f6f9fc', border: '1px solid #e5edf5', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div>
+            <p style={{ fontWeight: 400, color: '#061b31', fontSize: 15, margin: 0 }}>Dialtone AI Receptionist</p>
+            <p style={{ fontSize: 13, color: '#64748d', fontWeight: 300, margin: '2px 0 0' }}>Monthly plan</p>
+          </div>
+          <div style={{ textAlign: 'right' }}>
+            <p style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: '#061b31', letterSpacing: '-0.5px', margin: 0, lineHeight: 1 }}>$29</p>
+            <p style={{ fontSize: 13, color: '#64748d', fontWeight: 300, margin: '2px 0 0' }}>/month</p>
           </div>
         </div>
 
         {error && (
-          <div className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-600">
+          <div style={{ marginBottom: 16, borderRadius: 6, background: 'rgba(220,38,38,0.06)', border: '1px solid rgba(220,38,38,0.2)', padding: '12px 14px', fontSize: 14, color: '#dc2626' }}>
             {error}
           </div>
         )}
@@ -125,8 +119,9 @@ export default function PaymentPage() {
               appearance: {
                 theme: 'stripe',
                 variables: {
-                  colorPrimary: '#2563eb',
-                  borderRadius: '8px',
+                  colorPrimary: '#533afd',
+                  borderRadius: '4px',
+                  fontFamily: 'Inter, sans-serif',
                 },
               },
             }}
@@ -134,8 +129,8 @@ export default function PaymentPage() {
             <PaymentForm clientSecret={clientSecret} />
           </Elements>
         ) : !error ? (
-          <div className="flex justify-center py-8">
-            <div className="animate-spin h-8 w-8 border-4 border-blue-600 border-t-transparent rounded-full" />
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '32px 0' }}>
+            <div style={{ width: 34, height: 34, border: '3px solid #533afd', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
           </div>
         ) : null}
       </CardContent>

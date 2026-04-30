@@ -7,7 +7,8 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     return (
       <div
         ref={ref}
-        className={`rounded-xl border border-gray-200 bg-white shadow-sm ${className}`}
+        className={`rounded-[8px] border border-[#e5edf5] bg-white ${className}`}
+        style={{ boxShadow: 'rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px' }}
         {...props}
       >
         {children}
@@ -21,7 +22,7 @@ Card.displayName = 'Card';
 const CardHeader = forwardRef<HTMLDivElement, CardProps>(
   ({ className = '', children, ...props }, ref) => {
     return (
-      <div ref={ref} className={`px-6 py-4 border-b border-gray-200 ${className}`} {...props}>
+      <div ref={ref} className={`px-8 py-5 border-b border-[#e5edf5] ${className}`} {...props}>
         {children}
       </div>
     );
@@ -33,7 +34,7 @@ CardHeader.displayName = 'CardHeader';
 const CardContent = forwardRef<HTMLDivElement, CardProps>(
   ({ className = '', children, ...props }, ref) => {
     return (
-      <div ref={ref} className={`px-6 py-4 ${className}`} {...props}>
+      <div ref={ref} className={`px-8 py-6 ${className}`} {...props}>
         {children}
       </div>
     );

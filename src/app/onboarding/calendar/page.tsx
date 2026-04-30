@@ -48,8 +48,8 @@ export default function CalendarPage() {
   if (loading) {
     return (
       <Card>
-        <CardContent className="py-12 flex justify-center">
-          <div className="animate-spin h-8 w-8 border-4 border-blue-600 border-t-transparent rounded-full" />
+        <CardContent style={{ display: 'flex', justifyContent: 'center', padding: '48px 0' }}>
+          <div style={{ width: 34, height: 34, border: '3px solid #533afd', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
         </CardContent>
       </Card>
     );
@@ -57,45 +57,48 @@ export default function CalendarPage() {
 
   return (
     <Card>
-      <CardContent className="pt-6 pb-8">
+      <CardContent>
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">Connect your calendar</h1>
-          <p className="text-gray-500 mt-1">
-            Your AI receptionist will check your availability and book appointments directly
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 400, letterSpacing: '-0.26px', color: '#061b31', margin: '0 0 8px' }}>Connect your calendar</h1>
+          <p style={{ color: '#64748d', fontSize: 15, fontWeight: 300, margin: 0 }}>
+            Your agent will check your availability and book appointments directly
           </p>
         </div>
 
         {connected ? (
           <div className="text-center space-y-4">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100">
-              <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            <div style={{ width: 56, height: 56, margin: '0 auto', borderRadius: '50%', background: 'rgba(21,190,83,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#108c3d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12" />
               </svg>
             </div>
-            <p className="text-gray-700 font-medium">Google Calendar connected</p>
-            <Button onClick={() => (window.location.href = '/onboarding/provisioning')} className="w-full" size="lg">
+            <p style={{ fontWeight: 500, color: '#108c3d', margin: 0 }}>Google Calendar connected</p>
+            <Button onClick={() => (window.location.href = '/onboarding/provisioning')} full size="lg">
               Continue
             </Button>
           </div>
         ) : (
           <div className="text-center space-y-4">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100">
-              <svg className="w-8 h-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            <div style={{ width: 56, height: 56, margin: '0 auto', borderRadius: '50%', background: '#f6f9fc', border: '1px solid #e5edf5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#64748d" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
               </svg>
             </div>
 
             {error && (
-              <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+              <div style={{ borderRadius: 6, background: 'rgba(220,38,38,0.06)', border: '1px solid rgba(220,38,38,0.2)', padding: '12px 14px', fontSize: 14, color: '#dc2626' }}>
                 {error}
               </div>
             )}
 
-            <p className="text-sm text-gray-500">
+            <p style={{ fontSize: 14, color: '#64748d', fontWeight: 300, maxWidth: 360, margin: '0 auto' }}>
               We&apos;ll only read your availability and create events for booked appointments. We never modify or delete existing events.
             </p>
 
-            <Button onClick={handleConnect} className="w-full" size="lg">
+            <Button onClick={handleConnect} full size="lg">
               Connect Google Calendar
             </Button>
           </div>

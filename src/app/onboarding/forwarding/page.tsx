@@ -89,97 +89,92 @@ export default function ForwardingPage() {
 
   return (
     <Card>
-      <CardContent className="pt-6 pb-8">
+      <CardContent>
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">Activate call forwarding</h1>
-          <p className="text-gray-500 mt-1">
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 400, letterSpacing: '-0.26px', color: '#061b31', margin: '0 0 8px' }}>Activate call forwarding</h1>
+          <p style={{ color: '#64748d', fontSize: 15, fontWeight: 300, margin: 0 }}>
             Send missed calls to your AI receptionist
           </p>
         </div>
 
         {status === 'confirmed' ? (
           <div className="text-center space-y-4">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100">
-              <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            <div style={{ width: 56, height: 56, margin: '0 auto', borderRadius: '50%', background: 'rgba(21,190,83,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#108c3d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12" />
               </svg>
             </div>
-            <p className="text-gray-700 font-medium">Call forwarding is active!</p>
-            <p className="text-sm text-gray-500">
-              Missed calls will now go to your AI receptionist at {formattedNumber}
+            <p style={{ fontWeight: 500, color: '#108c3d', margin: 0 }}>Call forwarding is active.</p>
+            <p style={{ fontSize: 14, color: '#64748d', fontWeight: 300 }}>
+              Missed calls will now go to your agent at {formattedNumber}
             </p>
-            <Button onClick={() => router.push('/onboarding/test')} className="w-full" size="lg">
-              Continue to Live Test
+            <Button onClick={() => router.push('/onboarding/test')} full size="lg">
+              Continue to live test
             </Button>
           </div>
         ) : status === 'retry_failed' ? (
           <div className="text-center space-y-4">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-yellow-100">
-              <svg className="w-8 h-8 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+            <div style={{ width: 56, height: 56, margin: '0 auto', borderRadius: '50%', background: 'rgba(245,158,11,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
               </svg>
             </div>
-            <p className="text-gray-700 font-medium">Having trouble?</p>
-            <p className="text-sm text-gray-500">
-              We couldn&apos;t confirm call forwarding. Text us at <strong>(555) 123-4567</strong> and we&apos;ll help you set it up.
+            <p style={{ fontWeight: 500, color: '#061b31', margin: 0 }}>Having trouble?</p>
+            <p style={{ fontSize: 14, color: '#64748d', fontWeight: 300 }}>
+              We couldn&apos;t confirm call forwarding. Text us at <strong style={{ fontWeight: 500 }}>(555) 123-4567</strong> and we&apos;ll help you set it up.
             </p>
-            <Button variant="outline" onClick={() => router.push('/onboarding/test')} className="w-full">
+            <Button variant="ghost" onClick={() => router.push('/onboarding/test')} full>
               Skip for now
             </Button>
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {/* Agent number display */}
-            <div className="rounded-lg bg-gray-50 p-4 text-center">
-              <p className="text-sm text-gray-500 mb-1">Your agent&apos;s phone number</p>
-              <p className="text-2xl font-mono font-bold text-gray-900">{formattedNumber}</p>
+            <div style={{ background: '#f6f9fc', borderRadius: 6, padding: 20, textAlign: 'center' }}>
+              <p style={{ fontSize: 12, color: '#64748d', marginBottom: 4, fontWeight: 300 }}>Your agent&apos;s phone number</p>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: 24, fontWeight: 500, color: '#061b31', letterSpacing: '-0.5px', margin: 0 }}>{formattedNumber}</p>
             </div>
 
             {/* Carrier-specific instructions */}
             {carrierInfo && (
-              <p className="text-sm text-gray-600">{carrierInfo.instructions}</p>
+              <p style={{ fontSize: 14, color: '#64748d', fontWeight: 300 }}>{carrierInfo.instructions}</p>
             )}
 
             {carrier === 'google fi' ? (
-              <div className="rounded-lg bg-yellow-50 p-4 text-sm text-yellow-800">
+              <div style={{ borderRadius: 6, background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.3)', padding: '14px 16px', fontSize: 14, color: '#92400e' }}>
                 Google Fi requires you to set up call forwarding in the Google Fi app.
-                Go to <strong>Settings &gt; Calls &gt; Call forwarding</strong> and enter: <strong>{formattedNumber}</strong>
+                Go to <strong>Settings › Calls › Call forwarding</strong> and enter: <strong>{formattedNumber}</strong>
               </div>
             ) : null}
 
             {status === 'waiting' ? (
               <div className="text-center space-y-3">
-                <div className="animate-spin h-8 w-8 border-4 border-blue-600 border-t-transparent rounded-full mx-auto" />
-                <p className="text-sm text-gray-500">
-                  Verifying call forwarding... This may take up to 60 seconds.
+                <div style={{ width: 34, height: 34, margin: '0 auto', border: '3px solid #533afd', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+                <p style={{ fontSize: 13, color: '#64748d', fontWeight: 300 }}>
+                  Verifying… this can take up to 60s
                 </p>
               </div>
             ) : status === 'failed' ? (
               <div className="space-y-3">
-                <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+                <div style={{ borderRadius: 6, background: 'rgba(220,38,38,0.06)', border: '1px solid rgba(220,38,38,0.2)', padding: '12px 14px', fontSize: 14, color: '#dc2626' }}>
                   Couldn&apos;t confirm forwarding. Make sure you tapped the button and heard a confirmation tone, then try again.
                 </div>
                 {forwardingUri ? (
                   <a href={forwardingUri} onClick={startPolling}>
-                    <Button className="w-full" size="lg">
-                      Try Again
-                    </Button>
+                    <Button full size="lg">Try again</Button>
                   </a>
                 ) : (
-                  <Button onClick={startPolling} className="w-full" size="lg">
-                    Try Again
-                  </Button>
+                  <Button onClick={startPolling} full size="lg">Try again</Button>
                 )}
               </div>
             ) : forwardingUri ? (
               <a href={forwardingUri} onClick={startPolling}>
-                <Button className="w-full" size="lg">
-                  Tap to Activate Forwarding
-                </Button>
+                <Button full size="lg">Tap to activate forwarding</Button>
               </a>
             ) : (
-              <Button onClick={startPolling} className="w-full" size="lg">
-                I&apos;ve Set Up Forwarding
+              <Button onClick={startPolling} full size="lg">
+                I&apos;ve set up forwarding
               </Button>
             )}
           </div>
